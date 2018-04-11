@@ -34,7 +34,7 @@ Recipes are json files in that structure:
 - **difficulty**: string - The difficulty of this recipe for a beginner
 - **preparationTime**: string - The time it takes to prepare this recipe
 - **cookingTime**: string - The time it takes to cook this recipe. !!If waitTime present, this will not be used!!!
-- **waitTime**: string - The wait time, as for exemple desserts that need waiting after preparing
+- **waitTime** _optional_: string - The wait time, as for exemple desserts that need waiting after preparing
 - **totalTime**: string - The total time it takes to make that recipe
 - **ingredient**: array(string) - Ingredients needed for this recipe
 - **steps**: dictionary(string - string|string - dictionary) - A list of steps to accomplish to finish this recipe. The id must increment and should be twice in the dictionary. If this step is a simple step, just type it as string. If this step has a timer you can extend it by making it a dictionary with the following informations:
