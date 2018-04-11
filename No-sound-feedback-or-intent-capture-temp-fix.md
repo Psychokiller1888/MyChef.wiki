@@ -17,3 +17,30 @@ sed -i -e "s/${old}/hw:${hw},0/g" /etc/asound.conf
 
 cp /etc/voicecard/wm8960_asound.state /var/lib/alsa/asound.state
 ```
+
+Edit you asound configuration:
+
+```
+sudo nano /etc/asound.conf
+```
+
+Delete everything in there and place the following:
+
+```
+sudo nano /etc/asound.conf
+pcm.!default {
+  type asym
+   playback.pcm {
+     type plug
+     slave.pcm "hw:1,0"
+   }
+   capture.pcm {
+     type plug
+     slave.pcm "hw:1,0"
+   }
+}
+```
+
+Press CTRL+x to quit Nano, type Y for yes and hit enter
+
+Finally reboot your device and you should be good to go
